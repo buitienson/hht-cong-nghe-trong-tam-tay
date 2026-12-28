@@ -16,13 +16,16 @@ p{color:#b4bdca}
 small{display:block;margin-top:20px;font-size:14px;color:#8d98a8}
 small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 @media(orientation:landscape) and (max-height:500px){main{padding-top:0}video{height:100vh;aspect-ratio:auto}}
+#moi{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9;min-height:46px;padding:10px 24px;border:0;border-radius:999px;background:#d8141d;color:#fff;font:600 17px/1.3 inherit;font-family:inherit;white-space:nowrap;box-shadow:0 6px 26px rgba(0,0,0,.5);cursor:pointer}
+#moi[hidden]{display:none}
 </style>
 </head>
 <body>
+<button id="moi" type="button" hidden>Cập nhật bản mới</button>
 <main>
-<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="bia.jpg?v=11.1">
-<source src="video.mp4?v=11.1" type="video/mp4">
-<track kind="subtitles" src="phu-de.vtt?v=11.1" srclang="vi" label="Tiếng Việt">
+<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="bia.jpg?v=12">
+<source src="video.mp4?v=12" type="video/mp4">
+<track kind="subtitles" src="phu-de.vtt?v=12" srclang="vi" label="Tiếng Việt">
 </video>
 <div class="chu">
 <h1>HHT, công nghệ trong tầm tay</h1>
@@ -31,9 +34,10 @@ small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 </div>
 </main>
 <script>
-const BAN="11.1";
-async function moi(){try{const b=(await(await fetch("ban.txt?"+Date.now(),{cache:"no-store"})).text()).trim();if(b&&b!==BAN&&new URLSearchParams(location.search).get("v")!==b)location.replace(location.pathname+"?v="+b)}catch(e){}}
-moi();addEventListener("pageshow",e=>{if(e.persisted)moi()});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.querySelector("video").paused)moi()});
+const BAN="12",pill=document.getElementById("moi"),phim=document.querySelector("video");let banMoi="";
+async function xem(dau){try{const b=(await(await fetch("ban.txt?"+Date.now(),{cache:"no-store"})).text()).trim();if(!b||b===BAN)return;banMoi=b;if(dau&&new URLSearchParams(location.search).get("v")!==b)nap();else pill.hidden=false}catch(e){}}
+function nap(){location.replace(location.pathname+"?v="+banMoi+"&t="+Date.now())}
+pill.addEventListener("click",nap);xem(true);setInterval(()=>{if(!document.hidden)xem()},30000);addEventListener("pageshow",e=>{if(e.persisted)xem()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)xem()});
 document.querySelector("video").addEventListener("contextmenu",e=>e.preventDefault());
 </script>
 </body>
