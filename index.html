@@ -23,9 +23,9 @@ small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 <body>
 <button id="moi" type="button" hidden>Cập nhật bản mới</button>
 <main>
-<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="bia.jpg?v=14">
-<source src="video.mp4?v=14" type="video/mp4">
-<track kind="subtitles" src="phu-de.vtt?v=14" srclang="vi" label="Tiếng Việt">
+<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="bia.jpg?v=15">
+<source src="video.mp4?v=15" type="video/mp4">
+<track kind="subtitles" src="phu-de.vtt?v=15" srclang="vi" label="Tiếng Việt">
 </video>
 <div class="chu">
 <h1>HHT, tiên phong công nghệ trong đào tạo nghề</h1>
@@ -34,7 +34,7 @@ small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 </div>
 </main>
 <script>
-const BAN="14",pill=document.getElementById("moi"),phim=document.querySelector("video");let banMoi="";
+const BAN="15",pill=document.getElementById("moi"),phim=document.querySelector("video");let banMoi="";
 async function xem(dau){try{const b=(await(await fetch("ban.txt?"+Date.now(),{cache:"no-store"})).text()).trim();if(!b||b===BAN)return;banMoi=b;if(dau&&new URLSearchParams(location.search).get("v")!==b)nap();else pill.hidden=false}catch(e){}}
 function nap(){location.replace(location.pathname+"?v="+banMoi+"&t="+Date.now())}
 pill.addEventListener("click",nap);xem(true);setInterval(()=>{if(!document.hidden)xem()},30000);addEventListener("pageshow",e=>{if(e.persisted)xem()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)xem()});
