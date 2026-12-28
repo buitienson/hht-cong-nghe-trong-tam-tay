@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>HHT, công nghệ trong tầm tay</title>
+<title>HHT, tiên phong công nghệ trong đào tạo nghề</title>
 <style>
 *{box-sizing:border-box;margin:0}
 body{background:#0b1018;color:#e9edf3;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
@@ -23,18 +23,18 @@ small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 <body>
 <button id="moi" type="button" hidden>Cập nhật bản mới</button>
 <main>
-<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="bia.jpg?v=12">
-<source src="video.mp4?v=12" type="video/mp4">
-<track kind="subtitles" src="phu-de.vtt?v=12" srclang="vi" label="Tiếng Việt">
+<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="bia.jpg?v=13">
+<source src="video.mp4?v=13" type="video/mp4">
+<track kind="subtitles" src="phu-de.vtt?v=13" srclang="vi" label="Tiếng Việt">
 </video>
 <div class="chu">
-<h1>HHT, công nghệ trong tầm tay</h1>
+<h1>HHT, tiên phong công nghệ trong đào tạo nghề</h1>
 <p>Trường Cao đẳng Công nghệ cao Hà Nội</p>
 <small>Mô hình xe điện: CarConcept, Eric Chadwick, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, có chỉnh sửa</small>
 </div>
 </main>
 <script>
-const BAN="12",pill=document.getElementById("moi"),phim=document.querySelector("video");let banMoi="";
+const BAN="13",pill=document.getElementById("moi"),phim=document.querySelector("video");let banMoi="";
 async function xem(dau){try{const b=(await(await fetch("ban.txt?"+Date.now(),{cache:"no-store"})).text()).trim();if(!b||b===BAN)return;banMoi=b;if(dau&&new URLSearchParams(location.search).get("v")!==b)nap();else pill.hidden=false}catch(e){}}
 function nap(){location.replace(location.pathname+"?v="+banMoi+"&t="+Date.now())}
 pill.addEventListener("click",nap);xem(true);setInterval(()=>{if(!document.hidden)xem()},30000);addEventListener("pageshow",e=>{if(e.persisted)xem()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)xem()});
