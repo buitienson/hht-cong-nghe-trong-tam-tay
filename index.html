@@ -31,6 +31,9 @@ small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 </div>
 </main>
 <script>
+const BAN="10.1";
+async function moi(){try{const b=(await(await fetch("ban.txt?"+Date.now(),{cache:"no-store"})).text()).trim();if(b&&b!==BAN&&new URLSearchParams(location.search).get("v")!==b)location.replace(location.pathname+"?v="+b)}catch(e){}}
+moi();addEventListener("pageshow",e=>{if(e.persisted)moi()});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.querySelector("video").paused)moi()});
 document.querySelector("video").addEventListener("contextmenu",e=>e.preventDefault());
 </script>
 </body>
