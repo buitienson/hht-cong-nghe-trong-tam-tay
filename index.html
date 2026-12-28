@@ -9,28 +9,29 @@
 *{box-sizing:border-box;margin:0}
 body{background:#0b1018;color:#e9edf3;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
 main{max-width:1100px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 0 32px}
-video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .chu{padding:20px 20px 0}
 h1{font-size:28px;line-height:1.2;margin-bottom:6px}
 p{color:#b4bdca}
-a{display:inline-block;margin:20px 0;padding:13px 20px;background:#e31b23;color:#fff;text-decoration:none;border-radius:8px;font-weight:600}
-small{display:block;font-size:14px;color:#8d98a8}
+small{display:block;margin-top:20px;font-size:14px;color:#8d98a8}
 small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 @media(orientation:landscape) and (max-height:500px){main{padding-top:0}video{height:100vh;aspect-ratio:auto}}
 </style>
 </head>
 <body>
 <main>
-<video controls playsinline preload="metadata" poster="bia.jpg?v=9">
+<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="bia.jpg?v=9">
 <source src="video.mp4?v=9" type="video/mp4">
 <track kind="subtitles" src="phu-de.vtt?v=9" srclang="vi" label="Tiếng Việt">
 </video>
 <div class="chu">
 <h1>Nơi được phép làm sai</h1>
 <p>Trường Cao đẳng Công nghệ cao Hà Nội. Bản xem thử, 3 phút 23 giây.</p>
-<a href="video.mp4" download="Noi-duoc-phep-lam-sai.mp4">Tải video về máy</a>
 <small>Người dẫn, hình và giọng nói của Hiệu trưởng cùng các cảnh có ghi chú trong phim được tạo bằng AI. Mô hình xe điện: CarConcept, Eric Chadwick, giấy phép <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, có chỉnh sửa.</small>
 </div>
 </main>
+<script>
+document.querySelector("video").addEventListener("contextmenu",e=>e.preventDefault());
+</script>
 </body>
 </html>
