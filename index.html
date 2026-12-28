@@ -34,11 +34,14 @@ small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 </div>
 </main>
 <script>
-const BAN="13",pill=document.getElementById("moi"),phim=document.querySelector("video");let banMoi="";
+const BAN="13.1",pill=document.getElementById("moi"),phim=document.querySelector("video");let banMoi="";
 async function xem(dau){try{const b=(await(await fetch("ban.txt?"+Date.now(),{cache:"no-store"})).text()).trim();if(!b||b===BAN)return;banMoi=b;if(dau&&new URLSearchParams(location.search).get("v")!==b)nap();else pill.hidden=false}catch(e){}}
 function nap(){location.replace(location.pathname+"?v="+banMoi+"&t="+Date.now())}
 pill.addEventListener("click",nap);xem(true);setInterval(()=>{if(!document.hidden)xem()},30000);addEventListener("pageshow",e=>{if(e.persisted)xem()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)xem()});
 document.querySelector("video").addEventListener("contextmenu",e=>e.preventDefault());
+(()=>{const D="https://hht-luot-xem.buitienson.workers.dev/ghi",q=new URLSearchParams(location.search);let m="";try{if(q.has("khongdem"))localStorage.khongdem="1";if(localStorage.khongdem)return;m=localStorage.may||"";if(!/^[a-z0-9]{16,40}$/.test(m))localStorage.may=m=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return}
+const da={},g=l=>{if(da[l])return;da[l]=1;fetch(D,{method:"POST",body:JSON.stringify({m,l}),keepalive:true}).catch(()=>{})};
+g("mo");phim.addEventListener("playing",()=>g("xem"));let tr=0,tg=0;phim.addEventListener("timeupdate",()=>{const t=phim.currentTime,k=t-tr;tr=t;if(k>0&&k<1.5)tg+=k;if(phim.duration&&tg>phim.duration*.9)g("het")})})();
 </script>
 </body>
 </html>
