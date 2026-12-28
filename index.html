@@ -20,9 +20,9 @@ small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 </head>
 <body>
 <main>
-<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="bia.jpg?v=10">
-<source src="video.mp4?v=10" type="video/mp4">
-<track kind="subtitles" src="phu-de.vtt?v=10" srclang="vi" label="Tiếng Việt">
+<video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="bia.jpg?v=11">
+<source src="video.mp4?v=11" type="video/mp4">
+<track kind="subtitles" src="phu-de.vtt?v=11" srclang="vi" label="Tiếng Việt">
 </video>
 <div class="chu">
 <h1>HHT, công nghệ trong tầm tay</h1>
@@ -31,7 +31,7 @@ small a{all:unset;color:#b4bdca;text-decoration:underline;cursor:pointer}
 </div>
 </main>
 <script>
-const BAN="10.1";
+const BAN="11";
 async function moi(){try{const b=(await(await fetch("ban.txt?"+Date.now(),{cache:"no-store"})).text()).trim();if(b&&b!==BAN&&new URLSearchParams(location.search).get("v")!==b)location.replace(location.pathname+"?v="+b)}catch(e){}}
 moi();addEventListener("pageshow",e=>{if(e.persisted)moi()});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.querySelector("video").paused)moi()});
 document.querySelector("video").addEventListener("contextmenu",e=>e.preventDefault());
